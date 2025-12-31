@@ -1,0 +1,30 @@
+// Часть 1: Первые шаги - Работа с .env файлом
+
+// 1. Загружаем конфигурацию из .env
+// Модуль dotenv автоматически загрузит переменные из .env в process.env
+import 'dotenv/config';
+
+// 2. Выводим переменные через глобальный объект `process.env`
+// process.env - это объект, содержащий все переменные окружения
+console.log('=== Данные из .env ===');
+console.log('Имя:', process.env.FIRST_NAME);
+console.log('Фамилия:', process.env.LAST_NAME);
+console.log('Группа:', process.env.GROUP);
+console.log('Номер в списке:', process.env.LIST_NUMBER);
+console.log('Режим доступа:', process.env.MODE);
+console.log('Изменение!')
+
+// 3. Дополнительно: покажем весь объект process.env
+// (комментируем, так как он содержит много системных переменных)
+// console.log('Все переменные окружения:', process.env);
+
+// 4. Дополнительно: проверка на наличие переменных
+const requiredVars = ['FIRST_NAME', 'LAST_NAME', 'GROUP', 'LIST_NUMBER', 'MODE'];
+const missingVars = requiredVars.filter(varName => !process.env[varName]);
+
+if (missingVars.length > 0) {
+    console.error('Ошибка: Отсутствуют переменные в .env:', missingVars);
+    console.error('Убедитесь, что файл .env существует и содержит все необходимые переменные');
+} else {
+    console.log('=== Все переменные успешно загружены ===');
+}
